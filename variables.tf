@@ -33,7 +33,7 @@ variable "image" {
   default     = null
 
   validation {
-    condition     = var.image == null || length(var.image) > 0
+    condition     = var.image == null || try(length(var.image) > 0, false)
     error_message = "image cannot be empty if specified."
   }
 }

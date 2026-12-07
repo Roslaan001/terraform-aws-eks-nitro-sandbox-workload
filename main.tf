@@ -263,7 +263,7 @@ resource "aws_iam_role_policy" "base" {
 
   lifecycle {
     precondition {
-      condition     = !local.w.kms_decrypt || (var.kms_key_arn != null && length(var.kms_key_arn) > 0)
+      condition     = !local.w.kms_decrypt || try(length(var.kms_key_arn) > 0, false)
       error_message = "kms_key_arn must be provided when kms_decrypt is enabled on workload '${var.name}'."
     }
   }
@@ -311,7 +311,7 @@ resource "kubernetes_service_account_v1" "this" {
     }
 
     precondition {
-      condition     = !local.w.manage_deployment || (local.w.image != null && length(local.w.image) > 0)
+      condition     = !local.w.manage_deployment || try(length(local.w.image) > 0, false)
       error_message = "Workload '${var.name}' has manage_deployment = true, so image must be specified."
     }
 
@@ -331,8 +331,8 @@ resource "kubernetes_service_account_v1" "this" {
 
     precondition {
       condition = local.mode != "confidential" || !local.w.manage_deployment || (
-        local.w.image != null && can(regex("@sha256:[0-9a-f]{64}$", local.w.image)) &&
-        local.w.cedar_policy_base64 != null && length(local.w.cedar_policy_base64) > 0 &&
+        try(can(regex("@sha256:[0-9a-f]{64}$", local.w.image)), false) &&
+        try(length(local.w.cedar_policy_base64) > 0, false) &&
         local.w.run_as_group != null
       )
       error_message = "Managed confidential workload '${var.name}' requires image pinned by @sha256 digest, cedar_policy_base64, and run_as_group."
