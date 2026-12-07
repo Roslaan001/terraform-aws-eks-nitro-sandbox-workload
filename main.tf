@@ -30,7 +30,7 @@ data "aws_region" "current" {}
 
 locals {
   account_id = var.account_id != null ? var.account_id : data.aws_caller_identity.current.account_id
-  aws_region = var.aws_region != null ? var.aws_region : try(data.aws_region.current.region, data.aws_region.current.name)
+  aws_region = var.aws_region != null ? var.aws_region : data.aws_region.current.region
 
   # Support both top-level variables and var.config (for YAML ingestion)
   use_config = var.config != null

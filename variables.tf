@@ -183,39 +183,39 @@ variable "config" {
   default = null
 
   validation {
-    condition     = var.config == null || contains(["isolated", "confidential"], coalesce(var.config.mode, "isolated"))
+    condition     = contains(["isolated", "confidential"], try(var.config.mode, "isolated"))
     error_message = "mode must be 'isolated' or 'confidential'."
   }
 
   validation {
-    condition     = var.config == null || !coalesce(var.config.manage_deployment, true) || try(length(var.config.image) > 0, false)
+    condition     = var.config == null || !try(var.config.manage_deployment, true) || try(length(var.config.image) > 0, false)
     error_message = "image is required when manage_deployment is true."
   }
 
   validation {
-    condition     = var.config == null || (coalesce(var.config.replicas, 1) >= 0 && coalesce(var.config.replicas, 1) <= 50)
+    condition     = try(var.config.replicas, 1) >= 0 && try(var.config.replicas, 1) <= 50
     error_message = "replicas must be between 0 and 50."
   }
 
   validation {
-    condition     = var.config == null || !coalesce(var.config.allow_ingress, false) || var.config.port != null
+    condition     = !try(var.config.allow_ingress, false) || try(var.config.port, null) != null
     error_message = "allow_ingress requires port to be set."
   }
 
   validation {
-    condition = var.config == null || coalesce(var.config.mode, "isolated") != "confidential" || (
-      length(coalesce(var.config.expected_pcr17, [])) > 0 &&
-      alltrue([for p in coalesce(var.config.expected_pcr17, []) : can(regex("^[0-9a-fA-F]{96}$", p))]) &&
-      !coalesce(var.config.kms_decrypt, false)
+    condition = try(var.config.mode, "isolated") != "confidential" || (
+      length(try(var.config.expected_pcr17, [])) > 0 &&
+      alltrue([for p in try(var.config.expected_pcr17, []) : can(regex("^[0-9a-fA-F]{96}$", p))]) &&
+      !try(var.config.kms_decrypt, false)
     )
     error_message = "Confidential workloads need at least one 96-hex-character expected_pcr17, and kms_decrypt is not allowed (KMS access is attestation-gated)."
   }
 
   validation {
-    condition = var.config == null || coalesce(var.config.mode, "isolated") != "confidential" || !coalesce(var.config.manage_deployment, true) || (
-      can(regex("@sha256:[0-9a-f]{64}$", var.config.image)) &&
+    condition = try(var.config.mode, "isolated") != "confidential" || !try(var.config.manage_deployment, true) || (
+      can(regex("@sha256:[0-9a-f]{64}$", try(var.config.image, ""))) &&
       try(length(var.config.cedar_policy_base64) > 0, false) &&
-      var.config.run_as_group != null
+      try(var.config.run_as_group, null) != null
     )
     error_message = "Managed confidential workloads need an image pinned by @sha256 digest, cedar_policy_base64, and run_as_group. Without an explicit run_as_group, genpolicy assumes group 0 but the runtime uses the image's group for the user, and the Cedar policy rejects the container."
   }
