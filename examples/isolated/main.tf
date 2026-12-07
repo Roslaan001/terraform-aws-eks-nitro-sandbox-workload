@@ -27,6 +27,12 @@ variable "namespace" {
   default = "nitro-sandboxes"
 }
 
+variable "workload_name" {
+  description = "Unique workload name for this example."
+  type        = string
+  default     = "example-worker"
+}
+
 provider "aws" {
   region = var.aws_region
 }
@@ -52,7 +58,7 @@ module "sandbox_workload" {
   cluster_name  = var.cluster_name
   namespace     = var.namespace
   sandbox_modes = ["isolated", "confidential"]
-  name          = "example-worker"
+  name          = var.workload_name
   mode          = "isolated"
 
   image         = "public.ecr.aws/nginx/nginx-unprivileged:alpine"

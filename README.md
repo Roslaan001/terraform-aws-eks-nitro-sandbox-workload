@@ -1,6 +1,8 @@
 # Terraform AWS EKS Nitro Sandbox Workload Module
 
-Reusable Terraform module to provision hardware-isolated (`isolated-sandbox`) or confidential (`confidential-sandbox`) microVM workloads on **Amazon EKS Auto Mode**.
+Reusable Terraform module to provision hardware-isolated (`isolated-sandbox`) or confidential (`confidential-sandbox`) microVM workloads on **Amazon EKS Auto Mode**. Use it with an existing compatible cluster, or create a cluster with the included `modules/cluster` submodule.
+
+AWS requires Kubernetes 1.36 or later for Nitro Sandboxes. The cluster submodule creates an EKS Auto Mode cluster, its cluster and node IAM roles, and the EKS Pod Identity agent add-on. The caller supplies private subnets and the CIDRs allowed to reach the Kubernetes API. See [`examples/eks-auto-mode`](examples/eks-auto-mode) for a complete network, cluster, and workload deployment.
 
 This module automates the entire per-application lifecycle:
 * **MicroVM Sandbox**: Configures the pod `runtimeClassName` to `isolated-sandbox` or `confidential-sandbox`.
@@ -34,6 +36,23 @@ This module automates the entire per-application lifecycle:
 ---
 
 ## Usage
+
+### Start without an EKS cluster
+
+The cluster submodule can be composed with the workload module:
+
+```hcl
+module "cluster" {
+  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandbox-workload//modules/cluster"
+
+  cluster_name                 = "nitro-sandbox-eks"
+  kubernetes_version           = "1.37"
+  subnet_ids                   = aws_subnet.private[*].id
+  endpoint_public_access_cidrs = ["203.0.113.10/32"]
+}
+```
+
+For an end-to-end configuration that also creates the VPC, namespace, and isolated workload, see [`examples/eks-auto-mode`](examples/eks-auto-mode).
 
 ### 1. Basic Isolated Workload (Managed Deployment)
 
