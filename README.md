@@ -234,7 +234,6 @@ module "confidential_job" {
 
 ## Related repositories
 
-- [EKS platform stack](https://github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes)
 - [ECS Nitro Sandbox module](https://github.com/Roslaan001/terraform-aws-ecs-nitro-sandboxes)
 - [EC2 Nitro Sandbox module](https://github.com/Roslaan001/terraform-aws-ec2-nitro-sandboxes)
 
