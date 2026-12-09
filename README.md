@@ -22,7 +22,7 @@ This module automates the entire per-application lifecycle:
                       │                                              │
   Incoming Traffic ──►│  [NetworkPolicy] (Ingress Port)              │
                       │         │                                    │
-                      │  [ServiceAccount] ── Pod Identity Assocation │
+                      │  [ServiceAccount] ── Pod Identity Association │
                       │         │                    │               │
                       │  [Deployment]                ▼               │
                       │   └── MicroVM        [Workload IAM Role]     │
@@ -234,6 +234,7 @@ module "confidential_job" {
 
 ## Related repositories
 
+- [EKS Nitro Sandbox AMI](https://github.com/Roslaan001/terraform-aws-eks-nitro-sandbox-ami) (for managed or self-managed node groups outside Auto Mode)
 - [ECS Nitro Sandbox module](https://github.com/Roslaan001/terraform-aws-ecs-nitro-sandboxes)
 - [EC2 Nitro Sandbox module](https://github.com/Roslaan001/terraform-aws-ec2-nitro-sandboxes)
 
