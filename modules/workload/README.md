@@ -61,7 +61,8 @@ Provisions the IAM role, Pod Identity association, ServiceAccount, NetworkPolicy
 
 ```hcl
 module "worker" {
-  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes//modules/workload"
+    source  = "Roslaan001/eks-nitro-sandboxes/aws//modules/workload"
+  version = "0.2.1"
 
   cluster_name  = "nitro-sandbox-eks"
   namespace     = "nitro-sandboxes"
@@ -88,7 +89,8 @@ When `manage_deployment = false`, Terraform creates only the IAM role, Pod Ident
 
 ```hcl
 module "api_identity" {
-  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes//modules/workload"
+    source  = "Roslaan001/eks-nitro-sandboxes/aws//modules/workload"
+  version = "0.2.1"
 
   cluster_name      = "nitro-sandbox-eks"
   namespace         = "nitro-sandboxes"
@@ -140,7 +142,8 @@ Provisions a confidential microVM workload with an in-guest Cedar policy and a d
 
 ```hcl
 module "confidential_job" {
-  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes//modules/workload"
+    source  = "Roslaan001/eks-nitro-sandboxes/aws//modules/workload"
+  version = "0.2.1"
 
   cluster_name  = "nitro-sandbox-eks"
   namespace     = "nitro-sandboxes"
