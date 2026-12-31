@@ -8,7 +8,7 @@ Nitro Sandboxes require Kubernetes 1.36 or later. Auto Mode supplies the sandbox
 
 ```hcl
 module "nitro_eks" {
-  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandbox-cluster"
+  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes"
 
   cluster_name                 = "nitro-sandbox-eks"
   kubernetes_version           = "1.37"
@@ -39,7 +39,7 @@ provider "kubernetes" {
 }
 
 module "worker" {
-  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandbox-cluster//modules/workload"
+  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes//modules/workload"
 
   cluster_name  = module.nitro_eks.cluster_name
   namespace     = "nitro-sandboxes"

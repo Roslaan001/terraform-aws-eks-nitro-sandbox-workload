@@ -43,7 +43,7 @@ The repository root module creates the EKS Auto Mode cluster. Compose it with th
 
 ```hcl
 module "cluster" {
-  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandbox-cluster"
+  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes"
 
   cluster_name                 = "nitro-sandbox-eks"
   kubernetes_version           = "1.37"
@@ -60,7 +60,7 @@ Provisions the IAM role, Pod Identity association, ServiceAccount, NetworkPolicy
 
 ```hcl
 module "worker" {
-  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandbox-cluster//modules/workload"
+  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes//modules/workload"
 
   cluster_name  = "nitro-sandbox-eks"
   namespace     = "nitro-sandboxes"
@@ -87,7 +87,7 @@ When `manage_deployment = false`, Terraform creates only the IAM role, Pod Ident
 
 ```hcl
 module "api_identity" {
-  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandbox-cluster//modules/workload"
+  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes//modules/workload"
 
   cluster_name      = "nitro-sandbox-eks"
   namespace         = "nitro-sandboxes"
@@ -139,7 +139,7 @@ Provisions a confidential microVM workload with an in-guest Cedar policy and a d
 
 ```hcl
 module "confidential_job" {
-  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandbox-cluster//modules/workload"
+  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes//modules/workload"
 
   cluster_name  = "nitro-sandbox-eks"
   namespace     = "nitro-sandboxes"
