@@ -22,13 +22,13 @@ jobs:
       - name: Validate configurations
         shell: bash
         run: |
-          for dir in . modules/cluster examples/isolated examples/eks-auto-mode; do
+          for dir in . modules/workload examples/isolated examples/eks-auto-mode; do
             terraform -chdir="$dir" init -backend=false -input=false
             terraform -chdir="$dir" validate -no-color
           done
       - name: Run module tests
         run: |
           terraform test -no-color
-          terraform -chdir=modules/cluster test -no-color
+          terraform -chdir=modules/workload test -no-color
       - name: Run TFLint
         run: tflint --recursive

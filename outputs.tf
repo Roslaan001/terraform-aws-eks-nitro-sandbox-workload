@@ -1,19 +1,29 @@
-output "role_arn" {
-  description = "IAM role assumed by this workload's pods through EKS Pod Identity"
-  value       = aws_iam_role.this.arn
+output "cluster_name" {
+  description = "Name of the EKS Auto Mode cluster."
+  value       = aws_eks_cluster.this.name
 }
 
-output "service_account" {
-  description = "ServiceAccount your pods must use to get this workload's role"
-  value       = kubernetes_service_account_v1.this.metadata[0].name
+output "cluster_arn" {
+  description = "ARN of the EKS Auto Mode cluster."
+  value       = aws_eks_cluster.this.arn
 }
 
-output "manifest" {
-  description = "Rendered Deployment manifest (null when manage_deployment = false)"
-  value       = local.manifest
+output "cluster_endpoint" {
+  description = "Kubernetes API endpoint."
+  value       = aws_eks_cluster.this.endpoint
 }
 
-output "kms_key_arn" {
-  description = "This workload's own KMS key for encrypting its container images; only an attested guest can decrypt (confidential only, else null)"
-  value       = try(aws_kms_key.this[0].arn, null)
+output "cluster_role_arn" {
+  description = "IAM role assumed by the EKS control plane and Auto Mode."
+  value       = aws_iam_role.cluster.arn
+}
+
+output "node_role_arn" {
+  description = "IAM role assigned to EKS Auto Mode compute nodes."
+  value       = aws_iam_role.node.arn
+}
+
+output "cluster_version" {
+  description = "Kubernetes version running on the EKS cluster."
+  value       = aws_eks_cluster.this.version
 }

@@ -53,7 +53,7 @@ provider "kubernetes" {
 }
 
 module "sandbox_workload" {
-  source = "../../"
+  source = "../../modules/workload"
 
   cluster_name  = var.cluster_name
   namespace     = var.namespace

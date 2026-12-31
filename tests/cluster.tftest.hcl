@@ -37,6 +37,11 @@ run "creates_auto_mode_cluster_with_nitro_supported_version" {
     condition     = aws_eks_cluster.this.kubernetes_network_config[0].elastic_load_balancing[0].enabled && aws_eks_cluster.this.storage_config[0].block_storage[0].enabled
     error_message = "Auto Mode networking and block storage capabilities must be enabled."
   }
+
+  assert {
+    condition     = aws_eks_addon.pod_identity_agent.cluster_name == aws_eks_cluster.this.name && aws_eks_addon.pod_identity_agent.addon_name == "eks-pod-identity-agent"
+    error_message = "The platform must install the EKS Pod Identity agent needed by workload modules."
+  }
 }
 
 run "rejects_pre_nitro_sandbox_kubernetes_version" {

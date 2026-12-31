@@ -130,7 +130,7 @@ resource "aws_route_table_association" "private" {
 }
 
 module "eks_cluster" {
-  source = "../../modules/cluster"
+  source = "../../"
 
   cluster_name                 = var.cluster_name
   kubernetes_version           = "1.37"
@@ -161,7 +161,7 @@ resource "kubernetes_namespace_v1" "sandbox" {
 }
 
 module "sandbox_workload" {
-  source = "../../"
+  source = "../../modules/workload"
 
   cluster_name  = module.eks_cluster.cluster_name
   namespace     = var.namespace
