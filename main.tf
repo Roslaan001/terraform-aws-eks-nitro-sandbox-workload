@@ -1,4 +1,4 @@
-# One Nitro Sandbox workload (used by the apps stack in apps/).
+# One Nitro Sandbox workload for Amazon EKS Auto Mode.
 #
 # Always created (the "identity slot"): IAM role (EKS Pod Identity trust only), base IAM policy,
 # Pod Identity association, ServiceAccount, and, if allow_ingress, an ingress NetworkPolicy.

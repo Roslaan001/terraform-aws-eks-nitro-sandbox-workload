@@ -153,7 +153,7 @@ variable "expected_pcr17" {
 # --- Optional Object Input (Useful when loading workloads from YAML/JSON files) ---
 
 variable "config" {
-  description = "Optional workload definition object (from apps/<name>.yaml, var.workloads, or a direct module call). If provided, takes precedence over top-level variables."
+  description = "Optional workload definition object (for example decoded from YAML/JSON or passed directly). If provided, takes precedence over top-level variables."
   type = object({
     mode              = optional(string, "isolated")
     manage_deployment = optional(bool, true) # false: Terraform creates only the identity slot; you deploy with kubectl/Helm/GitOps
