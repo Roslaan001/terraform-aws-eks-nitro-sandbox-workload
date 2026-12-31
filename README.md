@@ -8,7 +8,8 @@ Nitro Sandboxes require Kubernetes 1.36 or later. Auto Mode supplies the sandbox
 
 ```hcl
 module "nitro_eks" {
-  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes"
+  source  = "Roslaan001/eks-nitro-sandboxes/aws"
+  version = "0.2.1"
 
   cluster_name                 = "nitro-sandbox-eks"
   kubernetes_version           = "1.37"
@@ -16,6 +17,8 @@ module "nitro_eks" {
   endpoint_public_access_cidrs = ["203.0.113.10/32"]
 }
 ```
+
+Replace `203.0.113.10/32` with the public IP range trusted to reach your cluster API. The address is reserved for documentation and will not match your network.
 
 The caller provides at least two private subnets in distinct Availability Zones and restricts the public API endpoint to trusted CIDRs. The module enables EKS Auto Mode compute, networking, and block storage, creates the cluster and node IAM roles with the required AWS managed policies, and installs the Pod Identity agent required by workload modules.
 
@@ -39,7 +42,8 @@ provider "kubernetes" {
 }
 
 module "worker" {
-  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes//modules/workload"
+  source  = "Roslaan001/eks-nitro-sandboxes/aws//modules/workload"
+  version = "0.2.1"
 
   cluster_name  = module.nitro_eks.cluster_name
   namespace     = "nitro-sandboxes"
@@ -51,28 +55,3 @@ module "worker" {
 ```
 
 See [`modules/workload/README.md`](modules/workload/README.md) for the workload inputs, outputs, security options, and examples. [`examples/eks-auto-mode`](examples/eks-auto-mode) composes the cluster and workload modules in one Terraform root. [`examples/isolated`](examples/isolated) deploys a workload to an existing cluster.
-
-## Inputs
-
-| Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
-| `cluster_name` | Name of the EKS Auto Mode cluster | `string` | n/a | yes |
-| `subnet_ids` | At least two private subnets in distinct Availability Zones | `list(string)` | n/a | yes |
-| `endpoint_public_access_cidrs` | CIDRs allowed to reach the public Kubernetes API endpoint | `list(string)` | n/a | yes |
-| `kubernetes_version` | EKS Kubernetes version; Nitro Sandboxes require 1.36+ | `string` | `"1.37"` | no |
-| `tags` | Tags applied to supported AWS resources | `map(string)` | `{}` | no |
-
-## Outputs
-
-| Name | Description |
-|------|-------------|
-| `cluster_name` | EKS cluster name |
-| `cluster_arn` | EKS cluster ARN |
-| `cluster_endpoint` | Kubernetes API endpoint |
-| `cluster_role_arn` | EKS control plane and Auto Mode role ARN |
-| `node_role_arn` | Auto Mode node role ARN |
-| `cluster_version` | Kubernetes version running on the cluster |
-
-## License
-
-Apache 2.0. See [LICENSE](LICENSE).
