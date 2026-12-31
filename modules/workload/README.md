@@ -43,7 +43,8 @@ The repository root module creates the EKS Auto Mode cluster. Compose it with th
 
 ```hcl
 module "cluster" {
-  source = "github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes"
+  source  = "Roslaan001/eks-nitro-sandboxes/aws"
+  version = "0.2.1"
 
   cluster_name                 = "nitro-sandbox-eks"
   kubernetes_version           = "1.37"
