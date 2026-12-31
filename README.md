@@ -14,7 +14,7 @@ module "nitro_eks" {
   cluster_name                 = "nitro-sandbox-eks"
   kubernetes_version           = "1.37"
   subnet_ids                   = module.network.private_subnet_ids
-  endpoint_public_access_cidrs = ["203.0.113.10/32"]
+  endpoint_public_access_cidrs = ["203.0.113.10/32"] # Replace with your public IPv4 address and /32
 }
 ```
 
