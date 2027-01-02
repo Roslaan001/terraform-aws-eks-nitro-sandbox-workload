@@ -55,3 +55,14 @@ module "worker" {
 ```
 
 See [`modules/workload/README.md`](modules/workload/README.md) for the workload inputs, outputs, security options, and examples. [`examples/eks-auto-mode`](examples/eks-auto-mode) composes the cluster and workload modules in one Terraform root. [`examples/isolated`](examples/isolated) deploys a workload to an existing cluster.
+
+## Related AWS Nitro Sandboxes Repositories
+
+| Repository | Purpose |
+| --- | --- |
+| [`terraform-aws-eks-nitro-sandboxes-blueprint`](https://github.com/Roslaan001/terraform-aws-eks-nitro-sandboxes-blueprint) | End-to-end EKS Auto Mode production blueprint with VPC, Cedar policy, and KMS PCR17/PCR8 attestation |
+| [`terraform-aws-ecs-nitro-sandboxes`](https://github.com/Roslaan001/terraform-aws-ecs-nitro-sandboxes) | Terraform module for Amazon ECS Managed Instances services running in AWS Nitro Sandboxes |
+| [`terraform-aws-ec2-nitro-sandboxes`](https://github.com/Roslaan001/terraform-aws-ec2-nitro-sandboxes) | Terraform module for EC2 Nitro Sandbox parent hosts with Firecracker and a boot-time memory pool |
+| [`aws-eks-nitro-sandbox-ami`](https://github.com/Roslaan001/aws-eks-nitro-sandbox-ami) | Versioned EKS Nitro Sandbox AMI builder for managed and self-managed node groups |
+| [`aws-ecs-ec2-nitro-sandbox-ami`](https://github.com/Roslaan001/aws-ecs-ec2-nitro-sandbox-ami) | Amazon ECS on self-managed EC2 Nitro Sandbox parent AMI builder |
+| [`aws-ec2-nitro-sandbox-ami`](https://github.com/Roslaan001/aws-ec2-nitro-sandbox-ami) | Amazon EC2 Nitro Sandbox parent AMI builder |
